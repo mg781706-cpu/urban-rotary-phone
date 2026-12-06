@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لعبة الشلة</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF3D6;--ink:#2B1B3D;--card:#fff;--yellow:#FFC93C;--coral:#FF5D73;--teal:#12B5A6;--purple:#7B5CFF;--muted:#7a6a8a;--dot:.28;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#241338;--ink:#FFF3D6;--card:#3a2556;--muted:#c4b4d8;--dot:.18}}
+html{height:100%}*{box-sizing:border-box}
+body{margin:0;min-height:100%;color:var(--ink);font-family:'Tajawal',Tahoma,sans-serif;font-weight:500;font-size:18px;background-color:var(--bg);
+background-image:radial-gradient(circle,rgba(255,93,115,var(--dot)) 0 5px,transparent 6px),radial-gradient(circle,rgba(18,181,166,var(--dot)) 0 4px,transparent 5px),radial-gradient(circle,rgba(255,201,60,calc(var(--dot) + .2)) 0 5px,transparent 6px);
+background-size:90px 90px,70px 70px,110px 110px;background-position:0 0,35px 40px,60px 15px}
+main{max-width:480px;margin:0 auto;padding:62px 18px 90px;position:relative;z-index:1}
+.bunting{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:calc(2px + env(safe-area-inset-top,0px)) 4px 0;z-index:3;pointer-events:none;border-top:4px solid var(--ink)}
+.bunting i{width:8.2%;height:30px;clip-path:polygon(0 0,100% 0,50% 100%)}
+.balloon{position:fixed;font-size:44px;opacity:.55;pointer-events:none;animation:bob 5s ease-in-out infinite;z-index:0}
+@keyframes bob{50%{transform:translateY(-22px) rotate(6deg)}}
+h1{font-family:'Lalezar','Tajawal',sans-serif;font-weight:400;font-size:54px;line-height:1.05;margin:6px 0;text-align:center;color:var(--coral);text-shadow:0 4px 0 var(--ink),3px 0 0 var(--ink),-3px 0 0 var(--ink),0 -3px 0 var(--ink)}
+p.sub{margin:0 0 20px;color:var(--muted);text-align:center}
+.row{display:flex;gap:8px}
+input{flex:1;min-width:0;font:inherit;padding:12px 14px;border:3px solid var(--ink);border-radius:14px;background:var(--card);color:var(--ink)}
+button{font:inherit;font-weight:700;cursor:pointer;border:3px solid var(--ink);border-radius:14px;padding:12px 16px;background:var(--yellow);color:#2B1B3D;box-shadow:0 4px 0 var(--ink)}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+button.big{width:100%;font-size:22px;padding:16px;background:var(--coral);color:#fff;margin-top:18px}
+button.ghost{background:var(--card);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;justify-content:center}
+.chip{background:var(--teal);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:6px 8px 6px 14px;display:flex;align-items:center;gap:8px;font-weight:700}
+.chip button{padding:0 8px;border-radius:999px;box-shadow:none;background:#fff;color:var(--ink);border-width:2px}
+.hidden{display:none}
+.who{font-family:'Lalezar','Tajawal',sans-serif;font-size:32px;text-align:center;margin:8px 0 12px}
+.who span{background:var(--yellow);color:#2B1B3D;padding:2px 16px;border:3px solid var(--ink);border-radius:14px;display:inline-block;transform:rotate(2deg)}
+.prog{text-align:center;color:var(--muted);font-weight:700}
+.card{border:4px solid var(--ink);border-radius:26px;padding:34px 20px 22px;min-height:250px;display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:center;box-shadow:0 8px 0 var(--ink);background:var(--card);position:relative;margin-top:30px}
+.card .ic{position:absolute;top:-34px;left:50%;transform:translateX(-50%);width:68px;height:68px;border-radius:50%;border:4px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:36px;background:var(--yellow)}
+.card.pop{animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.88) rotate(-3deg)}to{transform:none}}
+.tag{align-self:center;font-weight:700;padding:4px 14px;border-radius:999px;border:3px solid var(--ink);color:#2B1B3D;background:var(--yellow)}
+.t-dare .ic,.t-dare .tag{background:var(--coral)}.t-pick .ic,.t-pick .tag{background:var(--yellow)}.t-act .ic,.t-act .tag{background:var(--purple);color:#fff}.t-race .ic,.t-race .tag{background:var(--teal);color:#fff}.t-gift .ic,.t-gift .tag{background:#ff9f1c}
+.txt{font-family:'Lalezar','Tajawal',sans-serif;font-size:30px;line-height:1.35}
+.tm{font-family:'Lalezar',sans-serif;font-size:40px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opts button{width:100%;background:var(--card);color:var(--ink)}
+.opts button.pk{background:var(--yellow);color:#2B1B3D}
+.rate{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rate button{font-size:24px;padding:10px 4px}
+.rate.two{grid-template-columns:1fr 1fr}
+.secret{user-select:none;-webkit-user-select:none;touch-action:none;padding:16px;border:3px dashed var(--ink);border-radius:16px;font-size:26px;font-family:'Lalezar',sans-serif}
+.board{margin-top:26px;display:flex;flex-direction:column;gap:8px}
+.score{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:3px solid var(--ink);border-radius:14px;padding:8px 14px;font-weight:700}
+.score b{font-family:'Lalezar',sans-serif;font-size:26px;font-weight:400}
+.score.win{background:var(--yellow);color:#2B1B3D}
+.dbl{text-align:center;font-weight:700;color:var(--coral);min-height:1.4em}
+.end{text-align:center;margin-top:16px}
+.end button{background:none;border:none;box-shadow:none;color:var(--muted);text-decoration:underline}
+.emo{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:0;right:0;display:flex;justify-content:center;gap:10px;pointer-events:none;z-index:4}
+.emo button{pointer-events:auto;font-size:28px;padding:6px 10px;border-radius:999px;background:var(--card)}
+.fl{position:fixed;font-size:40px;pointer-events:none;z-index:5;animation:up 1.4s ease-out forwards}
+@keyframes up{to{transform:translateY(-260px) rotate(20deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.balloon,.card.pop,.fl{animation:none}}
+.step{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px;font-weight:700}
+.step b{font-family:'Lalezar',sans-serif;font-size:34px;font-weight:400;min-width:48px;text-align:center}
+.step button{padding:4px 16px;font-size:24px}
+</style>
+</head>
+<body>
+<div class="bunting" id="bun"></div>
+<div class="balloon" style="left:6px;top:22%">🎈</div><div class="balloon" style="right:6px;top:45%;animation-delay:1.5s">🎈</div><div class="balloon" style="left:10px;top:68%;animation-delay:3s">🎉</div>
+<main>
+<section id="setup">
+  <h1>🎉 لعبة الشلة 🎉</h1>
+  <p class="sub">أضيفوا أسماءكم (٢ على الأقل) ومرّروا الجوال بينكم.</p>
+  <div class="row"><input id="name" placeholder="اكتب اسم لاعب" maxlength="14" autocomplete="off"><button id="add" type="button">أضف</button></div>
+  <div class="chips" id="chips"></div>
+  <div class="step"><span>عدد الجولات</span><button id="rm" type="button" aria-label="أنقص">−</button><b id="rv">8</b><button id="rp" type="button" aria-label="زد">+</button></div>
+  <button class="big" id="start" type="button">يلا نبدأ</button>
+</section>
+<section id="play" class="hidden">
+  <div class="prog" id="prog"></div>
+  <div class="who">الدور على <span id="who"></span></div>
+  <div class="dbl" id="dbl"></div>
+  <div class="card" id="card"></div>
+  <div class="end"><button id="skip" type="button">تخطّى البطاقة</button></div>
+  <div class="board" id="board"></div>
+</section>
+<section id="finish" class="hidden">
+  <h1>🏆 الفائز</h1>
+  <div class="board" id="final"></div>
+  <button class="big" id="again" type="button">جولة جديدة</button>
+</section>
+</main>
+<div class="emo" id="emo"></div>
+<script>
+const DARES=["قلّد صوت حيوان وخلّي الباقي يخمّنوه","تكلّم بصوت مذيع نشرة أخبار","ارقص بدون موسيقى","احكِ قصة آخر وجبة أكلتها كأنها فيلم أكشن","قلّد أحد الموجودين والباقي يخمّن مين","قل «أنا أحب الباذنجان» بخمس نبرات مختلفة","مثّل مشهد وداع درامي مع أقرب شخص إليك","اعمل إعلان تجاري لأي غرض قريب منك","غنّ أي أغنية بصوت أوبرا","امشِ مثل عارض أزياء انزلقت رجله","اتصل بنفسك وسلّم عليك بحماس مبالغ","تكلّم كأنك روبوت بطارية ضعيفة","اعمل أطول ابتسامة صامتة وأنت تطالع أحدهم","قلّد طريقة مشي أستاذ عصبي","اروِ نكتة ولازم الكل يضحك أو تعيد","قل اسمك ثلاث مرات بصوت مختلف كل مرة","تظاهر أنك تطبخ وصفة مستحيلة وشرحها","اعمل مؤتمر صحفي بعد فوزك بجائزة غريبة","اختر واحداً وتوسّل له يعطيك قطعة حلوى خيالية","تكلّم بالهمس طول دورك","مثّل أنك تسبح في ماء بارد جداً","اعمل مقدمة برنامج عن أكل المكرونة","قلّد مشجع متحمس في مباراة نهائية","تظاهر إنك ساحر وتسوي خدعة فاشلة","احكِ حلمك الغريب بجدية تامة"];
+const PICK=["مين فينا أكثر واحد يتأخر عن المواعيد؟","مين فينا لو انحبس بالمصعد يبكي أول؟","مين فينا أكثر واحد ينسى وين حط جواله؟","مين فينا يصلح يكون رئيس دولة صغيرة؟","مين فينا أكثر واحد ياكل من صحنك بدون إذن؟","مين فينا لو سافر للفضاء يضيع أول؟","مين فينا أكثر واحد يتكلم أثناء الفيلم؟","مين فينا يصير مشهور بالغلط؟","مين فينا أكثر واحد ينام بأي مكان؟","مين فينا أكثر واحد يضحك بوقت غلط؟","مين فينا يطبخ أسوأ أكلة؟","مين فينا لو صار بطل فيلم رعب يموت أول؟","مين فينا أكثر واحد يغيّر رأيه كل خمس دقايق؟","مين فينا أكثر واحد يصير رومانسي بدون سبب؟","مين فينا أكثر واحد يسوق بجنون؟","مين فينا يحتفظ بأسرار أقل؟","مين فينا أكثر واحد يتصور سيلفي؟","مين فينا لو انسرقت منه شنطته ما انتبه؟","مين فينا أكثر واحد يتأخر بالرد على الرسائل؟","مين فينا أكثر واحد يمثّل إنه مرتب وهو ما يرتب؟","مين فينا يفوز بمسابقة أغرب شنب أو حركة؟","مين فينا أكثر واحد يحب يتفلسف؟","مين فينا أكثر واحد يسهر لآخر الليل؟","مين فينا أكثر واحد يخاف من الصراصير؟"];
+const ACT=["فيل","مصعد معطّل","طبّاخ يحترق طبخه","قطة تنزل من الشجرة","لاعب كرة يسجل هدف","شخص ينسى مفتاحه","عروس تنزلق على الدرج","الشرطي يوقف سيارة","شخص يقص شعره بنفسه","ديك يصيح الفجر","رائد فضاء يمشي بلا جاذبية","شخص يأكل فلفل حار","مدرّس يصحح الامتحانات","طائرة ورقية","الأسد ملك الغابة","حلاق يحلق بشكل خاطئ","شخص يحاول يقفل شنطة ممتلئة","طفل يرفض ياخذ الدواء","سبّاح أولمبي","تلفاز مش يلقط الإشارة","عريس متوتر","دجاجة تبيض","شخص عالق في الزحمة","مغني يسمع صوته أول مرة","شخص يطارد حافلة"];
+const CAT=["أكلات تبدأ بحرف الميم","أسماء حيوانات","مدن عربية","ماركات سيارات","أشياء موجودة بالمطبخ","أسماء لاعبين كرة","أشياء حمراء","أفلام كرتون","فواكه","أشياء تلبسها بالشتاء","دول أوروبية","أشياء بالحمّام","أسماء بنات تبدأ بحرف النون","مهن","أغاني أو مطربين","أشياء مدورة","أشياء ترميها بالزبالة","أماكن تروح لها بالإجازة"];
+const GIFT=[{e:'🎁',t:'هدية! خذ نقطتين مجاناً',f:p=>add(p,2)},{e:'💣',t:'قنبلة! تخسر نقطة',f:p=>{if(p.score>0)p.score--}},{e:'⚡',t:'نقاط مضاعفة لك بالجولة الجاية!',f:()=>{G.dbl=true}},{e:'🕵️',t:'سرقة! اختر لاعباً تأخذ منه نقطة',steal:1},{e:'🎰',t:'ضربة حظ! +٣ نقاط',f:p=>add(p,3)},{e:'🛡️',t:'درع! آمن هذي الجولة، بس شد حيلك بالضحك',f:()=>{}}];
+const TYPES=['dare','pick','act','race','gift'];
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(t==='button')e.type='button';return e};
+const vib=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.95;speechSynthesis.speak(u)}catch(e){}};
+let AC;const beep=(fs,d=.12)=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();fs.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.12;o.connect(g);g.connect(AC.destination);const t=AC.currentTime+i*d;o.start(t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.stop(t+d)})}catch(e){}};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const DECK={};const draw=(k,a)=>{if(!DECK[k]||!DECK[k].length)DECK[k]=shuffle([...a]);return DECK[k].pop()};
+const POOL={dare:DARES,pick:PICK,act:ACT,race:CAT};
+const G={players:[],round:0,total:0,rounds:8,q:[],cur:-1,last:null,dbl:false,tick:null};
+function add(p,v){if(G.dbl&&v>0){v*=2;G.dbl=false}p.score=Math.max(0,p.score+v)}
+['#FF5D73','#FFC93C','#12B5A6','#7B5CFF'].forEach((c,i)=>{});
+for(let i=0;i<12;i++){const b=document.createElement('i');b.style.background=['#FF5D73','#FFC93C','#12B5A6','#7B5CFF'][i%4];$('bun').append(b)}
+function drawChips(){const c=$('chips');c.innerHTML='';G.players.forEach((p,i)=>{const d=el('div','chip');d.append(p.name);const x=el('button',null,'×');x.setAttribute('aria-label','احذف '+p.name);x.onclick=()=>{G.players.splice(i,1);drawChips()};d.append(x);c.append(d)})}
+function addPlayer(){const v=$('name').value.trim();if(!v||G.players.length>=10)return;if(G.players.some(p=>p.name===v)){$('name').value='';$('name').placeholder='هذا الاسم موجود!';return}G.players.push({name:v,score:0,turns:0});$('name').value='';drawChips();$('name').focus()}
+function board(id,win){const b=$(id);b.innerHTML='';[...G.players].sort((a,b)=>b.score-a.score).forEach((p,i)=>{const r=el('div','score'+(win&&i===0?' win':''));r.append(el('span',null,(win&&i===0?'🏆 ':'')+p.name),el('b',null,p.score));b.append(r)})}
+function burst(e){for(let i=0;i<6;i++){const f=el('div','fl',e);f.style.left=(10+Math.random()*75)+'vw';f.style.top=(55+Math.random()*25)+'vh';f.style.animationDelay=(i*70)+'ms';document.body.append(f);setTimeout(()=>f.remove(),1700)}}
+function countdown(btn,sec,done){let t=sec,run=false;const lab=()=>btn.textContent='⏱ '+t+' — اضغط لو خلّصت';
+  btn.onclick=()=>{if(!run){run=true;lab();G.tick=setInterval(()=>{t--;lab();if(t<=3&&t>0)beep([700],.08);if(t<=0)end()},1000)}else end()};
+  function end(){clearInterval(G.tick);btn.disabled=true;btn.textContent='انتهى الوقت!';beep([523,392],.2);vib([200,100,200]);done()}}
+function rateRow(opts,cb){const r=el('div','rate'+(opts.length==2?' two':'')+' hidden');opts.forEach(([e,l,v])=>{const b=el('button',null,e+' '+l);b.onclick=()=>{cb(v,e)};r.append(b)});return r}
+function next(){
+  clearInterval(G.tick);G.round++;
+  if(G.round>G.total){$('play').classList.add('hidden');$('finish').classList.remove('hidden');board('final',true);burst('🎉');burst('🏆');say('انتهت اللعبة! مبروك للفائز');vib([100,50,100]);return}
+  $('prog').textContent='جولة '+G.round+' من '+G.total;$('dbl').textContent=G.dbl?'⚡ نقاط مضاعفة فعّالة!':'';
+  if(!G.q.length){const q=shuffle(G.players.map((p,i)=>i));if(q.length>1&&q[0]===G.cur)q.push(q.shift());G.q=q}
+  const nxt=G.q.shift();
+  const c=$('card');c.className='card';c.innerHTML='';c.append(el('div','tm','🎲 ...'));
+  const iv=setInterval(()=>{$('who').textContent=G.players[Math.random()*G.players.length|0].name;vib(15)},90);
+  setTimeout(()=>{clearInterval(iv);G.cur=nxt;G.players[nxt].turns++;$('who').textContent=G.players[nxt].name;vib(80);beep([440,660],.1);card();board('board')},1300);
+}
+function card(){
+  const p=G.players[G.cur],c=$('card');let k;do{k=TYPES[Math.random()*TYPES.length|0]}while(k===G.last);G.last=k;c.innerHTML='';
+  const hd=(cls,ic,tag)=>{c.className='card pop '+cls;c.append(el('div','ic',ic),el('div','tag',tag))};
+  const done=(v,e)=>{add(p,v);if(v>0)burst(e||'🎉');next()};
+  if(k==='dare'){const t=draw(k,DARES);hd('t-dare','🔥','تحدي');c.append(el('div','txt',t));say(t);
+    const tb=el('button',null,'⏱ ابدأ ٢٠ ثانية'),r=rateRow([['😂','+٢',2],['🙂','+١',1],['😐','٠',0]],done);countdown(tb,20,()=>r.classList.remove('hidden'));c.append(tb,el('div',null,'الشلة تقيّم: كم ضحّكتهم؟'),r)}
+  else if(k==='pick'){const t=draw(k,PICK);hd('t-pick','👆','مين فينا؟');c.append(el('div','txt',t));say(t);
+    const cb=el('button','ghost','🔢 عدّ ٣ وأشيروا كلكم');cb.onclick=()=>{cb.disabled=true;say('واحد... اثنين... ثلاثة! أشيروا الآن');[0,1,2].forEach(i=>setTimeout(()=>beep([400+i*150],.15),i*900));o.classList.remove('hidden')};
+    const o=el('div','opts hidden');G.players.forEach(q=>{const b=el('button','pk',q.name);b.onclick=()=>{add(q,1);burst('👆');next()};o.append(b)});c.append(cb,el('div','st','وبعد ما تشيرون، اضغط على اللي أشار له الأغلبية'),o)}
+  else if(k==='act'){const w=draw(k,ACT);hd('t-act','🎭','تمثيل صامت');c.append(el('div','txt','مثّل بدون كلام!'),el('div','st','اضغط مطولاً لتشوف الكلمة (الممثل فقط 🤫)'));
+    const s=el('div','secret','🂠 اضغط مطولاً');const on=()=>{s.textContent=w},off=()=>{s.textContent='🂠 اضغط مطولاً'};s.addEventListener('pointerdown',on);['pointerup','pointerleave','pointercancel'].forEach(e=>s.addEventListener(e,off));s.addEventListener('contextmenu',e=>e.preventDefault());
+    const tb=el('button',null,'⏱ ابدأ ٤٥ ثانية'),r=rateRow([['✅','خمّنوها +٢',2],['❌','ما خمّنوها',0]],done);countdown(tb,45,()=>r.classList.remove('hidden'));c.append(s,tb,r);say('تمثيل صامت يا '+p.name)}
+  else if(k==='race'){const t=draw(k,CAT);hd('t-race','⚡','سباق الكلمات');c.append(el('div','txt','اذكر ٥ من: '+t),el('div','st','عندك ١٥ ثانية!'));say('اذكر خمسة من '+t);
+    const tb=el('button',null,'⏱ ابدأ ١٥ ثانية'),r=rateRow([['✅','قدرت +٢',2],['❌','ما قدرت',0]],done);countdown(tb,15,()=>r.classList.remove('hidden'));c.append(tb,r)}
+  else{const g=GIFT[Math.random()*GIFT.length|0];hd('t-gift',g.e,'مفاجأة!');c.append(el('div','txt',g.t));say('مفاجأة! '+g.t);beep([523,659,784],.12);burst(g.e);
+    if(g.steal){const o=el('div','opts');G.players.filter(q=>q!==p).forEach(q=>{const b=el('button','pk',q.name);b.onclick=()=>{if(q.score>0){q.score--;add(p,1)}burst('🕵️');next()};o.append(b)});c.append(o)}
+    else{g.f&&g.f(p);const b=el('button',null,'يلا نكمل');b.onclick=next;c.append(b)}}
+}
+['😂','🔥','👏','😱','❤️'].forEach(e=>{const b=el('button',null,e);b.setAttribute('aria-label','تفاعل '+e);b.onclick=()=>{burst(e);vib(30)};$('emo').append(b)});
+const setR=v=>{G.rounds=Math.max(1,Math.min(50,v));$('rv').textContent=G.rounds};
+$('rm').onclick=()=>setR(G.rounds-1);$('rp').onclick=()=>setR(G.rounds+1);
+$('add').onclick=addPlayer;$('name').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addPlayer()}});
+$('start').onclick=()=>{if(G.players.length<2){$('name').placeholder='لازم لاعبين اثنين على الأقل';$('name').focus();return}
+  G.players.forEach(p=>{p.score=0;p.turns=0});G.round=0;G.total=G.rounds;G.q=[];G.cur=-1;G.dbl=false;G.last=null;Object.keys(DECK).forEach(k=>delete DECK[k]);
+  $('setup').classList.add('hidden');$('play').classList.remove('hidden');next()};
+$('skip').onclick=()=>{G.round--;G.q.unshift(G.cur);next()};
+$('again').onclick=()=>{$('finish').classList.add('hidden');$('setup').classList.remove('hidden')};
+</script>
+</body>
+</html>
